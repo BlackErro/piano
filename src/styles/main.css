@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #E3F2FD;
+}
+
+.container {
+    padding: 35px 40px;
+    border-radius: 20px;
+    background: #141414;
+    width: 800px; /* Ajustável */
+    user-select: none; /* Evita seleção de texto ao clicar rápido */
+}
+
+.container header {
+    display: flex;
+    color: #B2B2B2;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+header h2 {
+    font-size: 1.6rem;
+}
+
+header .column {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header .column span {
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Volume Slider */
+.volume-slider input {
+    accent-color: #fff;
+    cursor: pointer;
+}
+
+/* Keys Toggle */
+.keys-check input {
+    width: 60px;
+    height: 30px;
+    appearance: none;
+    background: #4B4B4B;
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.keys-check input::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #8c8c8c;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.keys-check input:checked {
+    background: #fff;
+}
+
+.keys-check input:checked::before {
+    left: 35px;
+    background: #141414;
+}
+
+/* Piano Keys */
+.piano-keys {
+    display: flex;
+    list-style: none;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.piano-keys .key {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.piano-keys .white {
+    width: 70px;
+    height: 230px;
+    border-radius: 8px;
+    border: 1px solid #000;
+    background: linear-gradient(#fff 96%, #eee 4%);
+}
+
+.piano-keys .white:active, .piano-keys .white.active {
+    box-shadow: inset -5px 5px 20px rgba(0,0,0,0.2);
+    background: linear-gradient(to bottom, #fff 0%, #eee 100%);
+}
+
+.piano-keys .black {
+    width: 44px;
+    height: 150px;
+    margin: 0 -22px 0 -22px; /* Sobrepõe as brancas */
+    z-index: 2;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(#333, #000);
+}
+
+.piano-keys .black:active, .piano-keys .black.active {
+    box-shadow: inset -5px 5px 10px rgba(255,255,255,0.1);
+    background: linear-gradient(to bottom, #000, #434343);
+}
+
+.piano-keys .key span {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #a2a2a2;
+    font-size: 1.13rem;
+    pointer-events: none; /* Garante que o clique vá para a tecla */
+}
+
+.piano-keys .key.hide span {
+    display: none;
+}
+
+/* Ajuste específico para as pretas */
+.piano-keys .black span {
+    bottom: 13px;
+    color: #888;
+}
+
+@media (max-width: 815px) {
+    .container {
+        width: 100%;
+        padding: 20px;
+    }
+    
+    .piano-keys .white {
+        width: 50px;
+        height: 180px;
+    }
+
+    .piano-keys .black {
+        width: 32px;
+        height: 100px;
+        margin: 0 -16px;
+    }
+}
